@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "title": "Legacy handshake",
+    "body": "initialize -> result -> notifications/initialized, then normal calls."
+  },
+  {
+    "id": 2,
+    "title": "MCP is JSON-RPC",
+    "body": "One JSON message per line over stdin/stdout."
+  },
+  {
+    "id": 3,
+    "title": "MCP is JSON-RPC",
+    "body": "One JSON message per line over stdin/stdout."
+  }
+]

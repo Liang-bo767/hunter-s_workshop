@@ -1,0 +1,109 @@
+[
+  {
+    "id": 1,
+    "title": "MCP is JSON-RPC",
+    "body": "MCP messages are JSON-RPC 2.0. A request has an id and gets exactly one response with the same id. A notification has no id and is never answered. Over stdio, each line is one message.",
+    "tags": [
+      "mcp",
+      "json-rpc",
+      "protocol"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "stdout is the wire",
+    "body": "On the stdio transport, stdout carries protocol messages only. Any print() corrupts the stream. Logs go to stderr via the logging module.",
+    "tags": [
+      "mcp",
+      "stdio",
+      "gotcha"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Tools vs resources vs prompts",
+    "body": "Tools are called by the model. Resources are read-only data at a URI, attached by the user or app. Prompts are templates the user triggers, usually as slash commands.",
+    "tags": [
+      "mcp",
+      "primitives"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Tool errors vs protocol errors",
+    "body": "Raise ToolError when the model could fix the problem: it becomes isError true with your message. Unknown methods or bad versions are JSON-RPC errors the model never sees.",
+    "tags": []
+  },
+  {
+    "id": 5,
+    "title": "Legacy initialize handshake",
+    "body": "Before 2026-07-28, a client sends initialize, the server answers with its version and capabilities, then the client sends notifications/initialized. The server must remember the session.",
+    "tags": [
+      "mcp",
+      "lifecycle",
+      "legacy"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Stateless server/discover",
+    "body": "The 2026-07-28 spec dropped the handshake. Every request carries the protocol version and client capabilities in _meta, so any server instance can answer any request. server/discover is an optional lookup.",
+    "tags": [
+      "mcp",
+      "lifecycle",
+      "2026"
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Elicitation",
+    "body": "The server asks the human a question through a flat form schema. Answers are accept, decline or cancel. In 2026 the tool returns input_required and the client calls it again with the answer plus an encrypted requestState.",
+    "tags": [
+      "mcp",
+      "client-features"
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Sampling is deprecated",
+    "body": "Sampling lets a server borrow the client's LLM. It is deprecated as of 2026-07-28; servers should call an LLM provider's API directly instead.",
+    "tags": [
+      "mcp",
+      "client-features",
+      "deprecated"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Pydantic models",
+    "body": "Pydantic turns type hints into JSON Schema and validates data at runtime. The MCP SDK uses it for tool inputSchema, elicitation forms and every protocol message.",
+    "tags": [
+      "python",
+      "pydantic"
+    ]
+  },
+  {
+    "id": 10,
+    "title": "async and the event loop",
+    "body": "Async code runs many waits on one thread. await pauses one task while others continue. Never call blocking functions like input() or time.sleep() inside async code; run them in a thread instead.",
+    "tags": [
+      "python",
+      "async"
+    ]
+  },
+  {
+    "id": 11,
+    "title": "uv basics",
+    "body": "uv init creates a project, uv add installs a dependency into .venv and records it in pyproject.toml and uv.lock, and uv run runs a command inside the project's environment.",
+    "tags": [
+      "python",
+      "tooling"
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Progress notifications",
+    "body": "The client attaches a progressToken to a request. The server sends notifications/progress with that token before the final result. Without a token, report_progress does nothing.",
+    "tags": []
+  }
+]

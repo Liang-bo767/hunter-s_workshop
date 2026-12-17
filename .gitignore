@@ -1,0 +1,42 @@
+# One .gitignore for the whole library. Patterns without a leading "/" match in every
+# tech folder, so each new <tech-name>/ is covered automatically.
+
+# --- Secrets (CLAUDE.md: real keys live in .env; .env.example is committed) ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# Keep: pyproject.toml, uv.lock, .python-version, requirements.txt
+
+# --- Node ---
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.next/
+dist/
+build/
+# Keep: package.json and the lockfile
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Claude Code: personal, machine-specific settings (shared .claude/settings.json is fine) ---
+.claude/settings.local.json
+
+# --- Misc ---
+*.log
